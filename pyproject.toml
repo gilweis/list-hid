@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "list_hid"
+version = "0.1.0"
+description = "Scan USB HID devices, classify interface categories, and inspect device metadata."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "gilwe", email = "gil.weisbord@gmail.com" },
+]
+keywords = ["usb", "hid", "hidapi", "devices", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Hardware",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "hidapi>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pylint>=3.0",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+list-hid = "list_hid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["list_hid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pylint.main]
+extension-pkg-allow-list = ["hid"]
